@@ -1193,6 +1193,14 @@ footer .text span a:hover {
   border-color: var(--soft-border);
 }
 
+:root[data-theme="light"] .navbar .menu .cancel-btn {
+  color: var(--heading);
+}
+
+:root[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #e7edf5;
+}
+
 :root[data-theme="light"] .home {
   background:
     radial-gradient(circle at 12% 18%, rgba(88, 166, 255, 0.22), transparent 24%),
