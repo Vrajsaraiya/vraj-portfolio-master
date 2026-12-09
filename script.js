@@ -4,9 +4,36 @@ const navBar = document.querySelector(".navbar");
 const scrollBtn = document.querySelector(".scroll-button a");
 const menuBtn = document.querySelector(".menu-btn");
 const cancelBtn = document.querySelector(".cancel-btn");
+const themeToggle = document.querySelector(".theme-toggle");
 const navLinks = document.querySelectorAll(".menu li a");
 const sections = document.querySelectorAll("section[id]");
 const revealItems = document.querySelectorAll(".reveal");
+
+const getTheme = () =>
+  document.documentElement.dataset.theme === "light" ? "light" : "dark";
+
+const updateThemeControl = () => {
+  const isLight = getTheme() === "light";
+  const nextTheme = isLight ? "dark" : "light";
+  const label = `Switch to ${nextTheme} mode`;
+
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("title", label);
+};
+
+const setTheme = (theme, persist = true) => {
+  document.documentElement.dataset.theme = theme;
+
+  if (persist) {
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch (error) {
+      // Theme switching still works for the current session if storage is unavailable.
+    }
+  }
+
+  updateThemeControl();
+};
 
 const handleScrollState = () => {
   const isScrolled = window.scrollY > 24;
@@ -44,6 +71,10 @@ const hideNavMenu = () => {
 menuBtn.addEventListener("click", openNavMenu);
 cancelBtn.addEventListener("click", hideNavMenu);
 
+themeToggle.addEventListener("click", () => {
+  setTheme(getTheme() === "light" ? "dark" : "light");
+});
+
 navLinks.forEach((link) => {
   link.addEventListener("click", hideNavMenu);
 });
@@ -69,3 +100,4 @@ revealItems.forEach((item) => {
 
 window.addEventListener("scroll", handleScrollState);
 window.addEventListener("load", handleScrollState);
+updateThemeControl();

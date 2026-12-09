@@ -9,6 +9,14 @@
   --text: #f5f7fb;
   --muted: #afbdd4;
   --heading: #ffffff;
+  --hero-text: #ffffff;
+  --hero-muted: #dbe8f8;
+  --nav-surface: rgba(255, 255, 255, 0.04);
+  --card-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  --badge-surface: rgba(255, 255, 255, 0.08);
+  --badge-text: #dcecff;
+  --icon-surface: rgba(255, 255, 255, 0.06);
+  --soft-border: rgba(173, 205, 255, 0.14);
   --primary: #58a6ff;
   --primary-strong: #2f7cf6;
   --accent: #2dd4bf;
@@ -17,6 +25,27 @@
   --shadow: 0 24px 80px rgba(3, 8, 20, 0.45);
   --radius: 24px;
   --container: 1180px;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f7fb;
+  --bg-soft: #e8eef6;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --surface-light: rgba(38, 64, 96, 0.06);
+  --text: #27364a;
+  --muted: #617086;
+  --heading: #132238;
+  --hero-text: #10223a;
+  --hero-muted: #415773;
+  --nav-surface: rgba(255, 255, 255, 0.72);
+  --card-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(236, 243, 251, 0.74));
+  --badge-surface: rgba(52, 111, 190, 0.08);
+  --badge-text: #315b86;
+  --icon-surface: rgba(52, 111, 190, 0.08);
+  --soft-border: rgba(65, 104, 148, 0.2);
+  --border: rgba(65, 104, 148, 0.2);
+  --shadow: 0 24px 70px rgba(48, 73, 105, 0.14);
 }
 
 * {
@@ -39,6 +68,34 @@ body {
     linear-gradient(180deg, #08111e 0%, #091626 35%, #07111f 100%);
   color: var(--text);
   line-height: 1.7;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body,
+nav,
+nav .navbar,
+nav .navbar .menu,
+.glass-card,
+.hero-card,
+.project-card,
+.project-screen,
+.mini-card,
+.hero-stack span,
+.project-tags span,
+.skill-badges span,
+.navbar .media-icons a,
+nav .menu-btn,
+.theme-toggle,
+footer,
+.scroll-button a {
+  transition:
+    background 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 a {
@@ -281,6 +338,68 @@ nav .menu-btn {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(173, 205, 255, 0.1);
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--soft-border);
+  border-radius: 50%;
+  color: var(--heading);
+  background: var(--icon-surface);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.theme-toggle:hover {
+  color: var(--primary-strong);
+  background: rgba(88, 166, 255, 0.14);
+  border-color: rgba(88, 166, 255, 0.42);
+  transform: translateY(-2px) rotate(8deg);
+}
+
+.theme-toggle:active {
+  transform: translateY(0) scale(0.92);
+}
+
+.theme-toggle:focus-visible,
+.menu-btn:focus-visible,
+.cancel-btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(88, 166, 255, 0.4);
+  outline-offset: 4px;
+}
+
+.theme-icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.sun-icon {
+  display: block;
+}
+
+.moon-icon {
+  display: none;
+}
+
+:root[data-theme="light"] .sun-icon {
+  display: none;
+}
+
+:root[data-theme="light"] .moon-icon {
+  display: block;
 }
 
 section {
@@ -899,6 +1018,10 @@ footer .text span a:hover {
     display: none;
   }
 
+  .theme-toggle {
+    margin-right: 62px;
+  }
+
   nav .menu-btn,
   .navbar .menu .cancel-btn {
     display: flex;
@@ -1021,5 +1144,147 @@ footer .text span a:hover {
   .scroll-button a {
     right: 16px;
     bottom: 16px;
+  }
+}
+
+/* Light mode uses warmer surfaces and softer contrast while preserving the brand accents. */
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(circle at top left, rgba(88, 166, 255, 0.14), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(45, 212, 191, 0.12), transparent 28%),
+    linear-gradient(180deg, #f8fafc 0%, #eef3f8 48%, #f4f7fb 100%);
+}
+
+:root[data-theme="light"] .bg-blur {
+  opacity: 0.14;
+}
+
+:root[data-theme="light"] nav.sticky {
+  background: rgba(248, 250, 252, 0.86);
+  border-bottom-color: rgba(65, 104, 148, 0.14);
+  box-shadow: 0 12px 30px rgba(48, 73, 105, 0.1);
+}
+
+:root[data-theme="light"] nav .navbar {
+  background: var(--nav-surface);
+  border-color: var(--soft-border);
+}
+
+:root[data-theme="light"] nav .navbar .menu {
+  background: rgba(248, 250, 252, 0.98);
+  border-right-color: var(--soft-border);
+}
+
+:root[data-theme="light"] nav .navbar .logo a,
+:root[data-theme="light"] .navbar .menu a:hover,
+:root[data-theme="light"] .navbar .menu a.active-link {
+  color: var(--heading);
+}
+
+:root[data-theme="light"] .navbar .menu a:hover,
+:root[data-theme="light"] .navbar .menu a.active-link {
+  background: rgba(88, 166, 255, 0.12);
+}
+
+:root[data-theme="light"] .navbar .media-icons a,
+:root[data-theme="light"] nav .menu-btn {
+  color: var(--heading);
+  background: var(--icon-surface);
+  border-color: var(--soft-border);
+}
+
+:root[data-theme="light"] .home {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(88, 166, 255, 0.22), transparent 24%),
+    radial-gradient(circle at 85% 22%, rgba(139, 92, 246, 0.14), transparent 24%),
+    radial-gradient(circle at 78% 78%, rgba(45, 212, 191, 0.15), transparent 26%),
+    linear-gradient(135deg, #eef6ff 0%, #e8f0fa 48%, #f4f8fc 100%);
+}
+
+:root[data-theme="light"] .home::after {
+  background:
+    linear-gradient(90deg, rgba(244, 248, 252, 0.2) 0%, rgba(244, 248, 252, 0.02) 38%, rgba(244, 248, 252, 0.3) 100%),
+    radial-gradient(circle at 15% 20%, rgba(88, 166, 255, 0.1), transparent 25%),
+    radial-gradient(circle at 80% 80%, rgba(45, 212, 191, 0.1), transparent 28%);
+}
+
+:root[data-theme="light"] .home .text-one,
+:root[data-theme="light"] .home .text-four,
+:root[data-theme="light"] .hero-description {
+  color: var(--hero-muted);
+}
+
+:root[data-theme="light"] .home .text-two,
+:root[data-theme="light"] .hero-card-body h2,
+:root[data-theme="light"] .mini-card strong,
+:root[data-theme="light"] .screen-title {
+  color: var(--hero-text);
+}
+
+:root[data-theme="light"] .home .text-three {
+  color: #2563a9;
+}
+
+:root[data-theme="light"] .eyebrow,
+:root[data-theme="light"] .project-label,
+:root[data-theme="light"] .hero-badge {
+  color: #315b86;
+  background: rgba(255, 255, 255, 0.62);
+  border-color: var(--soft-border);
+}
+
+:root[data-theme="light"] .hero-card,
+:root[data-theme="light"] .project-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(236, 243, 251, 0.74)),
+    linear-gradient(135deg, rgba(88, 166, 255, 0.1), transparent 45%, rgba(45, 212, 191, 0.1));
+  border-color: var(--soft-border);
+}
+
+:root[data-theme="light"] .glass-card {
+  background: var(--card-gradient);
+}
+
+:root[data-theme="light"] .hero-stack span,
+:root[data-theme="light"] .project-tags span,
+:root[data-theme="light"] .skill-badges span,
+:root[data-theme="light"] .mini-card {
+  color: var(--badge-text);
+  background: var(--badge-surface);
+  border-color: var(--soft-border);
+}
+
+:root[data-theme="light"] .mini-card span {
+  color: var(--muted);
+}
+
+:root[data-theme="light"] .project-screen {
+  background: rgba(250, 252, 255, 0.94);
+  border-color: var(--soft-border);
+  box-shadow: 0 18px 50px rgba(48, 73, 105, 0.16);
+}
+
+:root[data-theme="light"] .services .boxes .box .icon {
+  color: #245d9a;
+  background: linear-gradient(135deg, rgba(88, 166, 255, 0.18), rgba(139, 92, 246, 0.12));
+  border-color: var(--soft-border);
+}
+
+:root[data-theme="light"] footer {
+  color: var(--muted);
+}
+
+:root[data-theme="light"] footer .text span a {
+  color: var(--heading);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
