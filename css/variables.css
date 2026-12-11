@@ -1,0 +1,49 @@
+/* Theme tokens and typography variables */
+:root {
+  --bg: #07111f;
+  --bg-soft: #0d1a2d;
+  --surface: rgba(15, 28, 47, 0.78);
+  --surface-strong: rgba(10, 20, 35, 0.92);
+  --surface-light: rgba(255, 255, 255, 0.06);
+  --text: #f5f7fb;
+  --muted: #afbdd4;
+  --heading: #ffffff;
+  --hero-text: #ffffff;
+  --hero-muted: #dbe8f8;
+  --nav-surface: rgba(255, 255, 255, 0.04);
+  --card-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  --badge-surface: rgba(255, 255, 255, 0.08);
+  --badge-text: #dcecff;
+  --icon-surface: rgba(255, 255, 255, 0.06);
+  --soft-border: rgba(173, 205, 255, 0.14);
+  --primary: #58a6ff;
+  --primary-strong: #2f7cf6;
+  --accent: #2dd4bf;
+  --accent-soft: #8b5cf6;
+  --border: rgba(173, 205, 255, 0.18);
+  --shadow: 0 24px 80px rgba(3, 8, 20, 0.45);
+  --radius: 24px;
+  --container: 1180px;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f7fb;
+  --bg-soft: #e8eef6;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --surface-light: rgba(38, 64, 96, 0.06);
+  --text: #27364a;
+  --muted: #617086;
+  --heading: #132238;
+  --hero-text: #10223a;
+  --hero-muted: #415773;
+  --nav-surface: rgba(255, 255, 255, 0.72);
+  --card-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(236, 243, 251, 0.74));
+  --badge-surface: rgba(52, 111, 190, 0.08);
+  --badge-text: #315b86;
+  --icon-surface: rgba(52, 111, 190, 0.08);
+  --soft-border: rgba(65, 104, 148, 0.2);
+  --border: rgba(65, 104, 148, 0.2);
+  --shadow: 0 24px 70px rgba(48, 73, 105, 0.14);
+}
+

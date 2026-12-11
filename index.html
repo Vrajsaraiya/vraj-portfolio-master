@@ -7,32 +7,27 @@
       name="description"
       content="Vraj Saraiya - MCA student portfolio focused on full stack development, modern web apps, and scalable software solutions."
     />
-    <script>
-      (() => {
-        const savedTheme = localStorage.getItem("portfolio-theme");
-        const systemTheme = window.matchMedia("(prefers-color-scheme: light)")
-          .matches
-          ? "light"
-          : "dark";
-        document.documentElement.dataset.theme = savedTheme || systemTheme;
-      })();
-    </script>
+    <script src="js/theme.js"></script>
     <title>Vraj Saraiya | MCA Student Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Space+Grotesk:wght@700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
     />
   </head>
   <body>
-    <div class="bg-blur bg-blur-one"></div>
-    <div class="bg-blur bg-blur-two"></div>
+    <div class="bg-blur bg-blur-one" aria-hidden="true"></div>
+    <div class="bg-blur bg-blur-two" aria-hidden="true"></div>
 
     <div class="scroll-button">
       <a href="#home" aria-label="Scroll to top"
@@ -40,19 +35,23 @@
       ></a>
     </div>
 
-    <nav>
+    <!-- Primary navigation -->
+    <header>
+      <nav aria-label="Primary navigation">
       <div class="navbar">
         <div class="logo"><a href="#home">Portfolio</a></div>
-        <ul class="menu">
+        <ul class="menu" id="primary-menu">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#contact">Contact</a></li>
-          <div class="cancel-btn">
-            <i class="fas fa-times"></i>
-          </div>
+          <li>
+            <button class="cancel-btn" type="button" aria-label="Close navigation menu">
+              <i class="fas fa-times"></i>
+            </button>
+          </li>
         </ul>
         <div class="media-icons">
           <a
@@ -107,18 +106,28 @@
           </svg>
         </button>
       </div>
-      <div class="menu-btn">
+      <button
+        class="menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="primary-menu"
+        aria-expanded="false"
+      >
         <i class="fas fa-bars"></i>
-      </div>
-    </nav>
+      </button>
+      </nav>
+    </header>
 
+    <main>
+
+    <!-- Home / introduction -->
     <section class="home reveal" id="home">
       <div class="home-content">
         <div class="text-block">
           <div class="eyebrow">MCA Student Portfolio</div>
           <div class="text">
             <div class="text-one">Hello, I'm</div>
-            <div class="text-two">Vraj Saraiya</div>
+            <h1 class="text-two">Vraj Saraiya</h1>
             <div class="text-three">MCA Student | Full Stack Developer</div>
             <div class="text-four">
               Building MERN &amp; Java Based Applications
@@ -131,12 +140,12 @@
           </p>
           <div class="hero-actions">
             <div class="button">
-              <button onclick="window.location.href = '#contact'">
+              <button type="button" data-navigation-target="#contact">
                 Hire Me
               </button>
             </div>
             <a
-              href="Images/Vrajkumar Saraiya.pdf"
+              href="assets/documents/Vrajkumar Saraiya.pdf"
               download
               class="btn secondary-btn"
             >
@@ -152,8 +161,11 @@
             <span class="hero-dot"></span>
           </div>
           <div class="hero-card-body">
-            <div class="hero-badge">Focused On</div>
-            <h2>Modern full stack experiences for web users.</h2>
+            <div class="hero-badge">My Development Focus</div>
+            <h2>
+              Engineering web applications from intuitive interfaces to scalable
+              backends.
+            </h2>
             <div class="hero-stack">
               <span>MERN Stack</span>
               <span>Java</span>
@@ -162,12 +174,12 @@
             </div>
             <div class="hero-mini-grid">
               <div class="mini-card">
-                <strong>3+</strong>
-                <span>Years of Learning &amp; Projects</span>
+                <strong>5 Years</strong>
+                <span>Academic Journey in Computer Applications</span>
               </div>
               <div class="mini-card">
-                <strong>1</strong>
-                <span>Featured Full Stack Project</span>
+                <strong>3+</strong>
+                <span>Hands-on Development Projects</span>
               </div>
             </div>
           </div>
@@ -175,33 +187,53 @@
       </div>
     </section>
 
+    <!-- About -->
     <section class="about reveal" id="about">
       <div class="content">
-        <div class="title"><span>About Me</span></div>
+        <h2 class="title"><span>About Me</span></h2>
         <div class="about-details glass-card">
           <div class="left">
-            <img src="Images/about.jpeg" alt="Vraj Saraiya portrait" />
+            <img
+              src="assets/images/about.jpeg"
+              alt="Vraj Saraiya portrait"
+              width="3024"
+              height="4032"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div class="right">
-            <div class="topic">
-              Web Development &amp; Programming Are My Passion
-            </div>
+            <h3 class="topic">Building Software Beyond the Classroom.</h3>
+
             <p>
-              I am an MCA student passionate about building real-world web
-              applications and solving problems through programming. I
-              specialize in full-stack development using the MERN stack
-              (MongoDB, Express, React, Node.js) along with Java and Python. I
-              enjoy designing responsive user interfaces, developing RESTful
-              APIs, and working with databases to create scalable applications.
-              I have built projects like a food delivery platform, complaint
-              management system, and CRUD-based applications that demonstrate my
-              practical knowledge. Currently, I am improving my Data Structures
-              &amp; Algorithms, exploring Docker, and learning system design
-              concepts to become a well-rounded software developer. I am always
-              eager to learn new technologies and build impactful solutions.
+              I'm Vraj Saraiya, an MCA student and Full-Stack Developer who
+              enjoys turning ideas into functional, real-world applications.
             </p>
+
+            <p>
+              With an academic background in Computer Applications (BCA &amp;
+              MCA), I've developed a strong foundation in programming,
+              databases, and software development.
+            </p>
+
+            <p>
+              My work includes <strong>Plate2Door</strong>,
+              <strong>Stylette Salon</strong>, and
+              <strong
+                >Smart Campus Recruitment &amp; Career Development
+                System</strong
+              >. Through these projects, I've gained hands-on experience with
+              the MERN stack, REST APIs, database design, authentication, and
+              deployment.
+            </p>
+
+            <p>
+              I enjoy solving problems, understanding how systems work behind
+              the scenes, and continuously improving the way I build software.
+            </p>
+
             <div class="button">
-              <a href="Images/Vrajkumar Saraiya.pdf" download class="btn">
+              <a href="assets/documents/Vrajkumar Saraiya.pdf" download class="btn">
                 Download Resume
               </a>
             </div>
@@ -210,50 +242,60 @@
       </div>
     </section>
 
+    <!-- Technical skills -->
     <section class="skills reveal" id="skills">
       <div class="content">
-        <div class="title"><span>My Skills</span></div>
+        <h2 class="title"><span>Technical Skills</span></h2>
+
         <div class="skills-details">
           <div class="text glass-card">
-            <div class="topic">Skills Reflects Our Knowledge</div>
+            <h3 class="topic">Technologies I Work With</h3>
+
             <p>
-              I've built a strong foundation in programming and full-stack web
-              development during my MCA journey. I enjoy solving real-world
-              problems using languages like Python and Java, and I'm constantly
-              exploring new tools and technologies to improve my skills.
+              My technical skill set is built around full-stack web development,
+              with a primary focus on the MERN stack. I've worked with frontend
+              technologies, backend development, database management, and API
+              integration through hands-on projects. I'm also familiar with Java
+              and Python, and continuously work on strengthening my programming
+              fundamentals, development practices, and problem-solving
+              abilities.
             </p>
+
             <div class="experience">
-              <div class="num">3+</div>
+              <div class="num">5</div>
               <div class="exp">
                 Years of <br />
-                Learning &amp; Projects
+                Academic Journey
               </div>
             </div>
           </div>
 
           <div class="boxes">
             <div class="box glass-card">
-              <div class="topic">Frontend</div>
+              <h3 class="topic">Frontend Development</h3>
               <div class="skill-badges">
-                <span>React</span>
                 <span>HTML</span>
                 <span>CSS</span>
                 <span>JavaScript</span>
+                <span>React.js</span>
+                <span>Tailwind CSS</span>
               </div>
             </div>
 
             <div class="box glass-card">
-              <div class="topic">Backend</div>
+              <h3 class="topic">Backend Development</h3>
               <div class="skill-badges">
                 <span>Node.js</span>
-                <span>Express</span>
-                <span>Django</span>
+                <span>Express.js</span>
                 <span>Java</span>
+                <span>Python</span>
+                <span>Django</span>
+                <span>REST APIs</span>
               </div>
             </div>
 
             <div class="box glass-card">
-              <div class="topic">Database</div>
+              <h3 class="topic">Databases</h3>
               <div class="skill-badges">
                 <span>MongoDB</span>
                 <span>MySQL</span>
@@ -261,11 +303,23 @@
             </div>
 
             <div class="box glass-card">
-              <div class="topic">Tools</div>
+              <h3 class="topic">Tools &amp; Platforms</h3>
               <div class="skill-badges">
                 <span>Git</span>
                 <span>GitHub</span>
                 <span>Postman</span>
+                <span>MongoDB Compass</span>
+                <span>Cloudinary</span>
+              </div>
+            </div>
+
+            <div class="box glass-card">
+              <h3 class="topic">Cloud &amp; Deployment</h3>
+              <div class="skill-badges">
+                <span>AWS Cloud</span>
+                <span>Cloud Fundamentals</span>
+                <span>Vercel</span>
+                <span>Render</span>
               </div>
             </div>
           </div>
@@ -273,169 +327,197 @@
       </div>
     </section>
 
+    <!-- Selected projects -->
     <section class="projects reveal" id="projects">
       <div class="content">
-        <div class="title"><span>My Project</span></div>
-        <div class="project-card">
-          <div class="project-card-content">
-            <div class="project-label">Featured Project</div>
-            <div class="topic">
-              Plate2Door - Full Stack Food Delivery Platform
-            </div>
-            <p>
-              Plate2Door is a full-stack MERN-based food delivery platform
-              designed to solve real-world challenges in traditional food
-              ordering systems such as lack of real-time tracking, inefficient
-              order management, and limited user experience. The platform allows
-              users to browse food items, add them to cart, place orders, and
-              track deliveries in real time, while providing a powerful admin
-              dashboard to manage food items, categories, orders, and users
-              efficiently. It includes secure authentication using JWT, Stripe
-              payment integration, coupon system, bookmarks, and a fully
-              responsive UI for seamless experience across devices. The system
-              is built with scalability and performance in mind using React.js,
-              Node.js, Express.js, and MongoDB, and features real-time order
-              tracking, role-based access, cart and checkout functionality, and
-              secure online payments.
-            </p>
-            <div class="project-tags">
-              <span>React.js</span>
-              <span>Node.js</span>
-              <span>Express</span>
-              <span>MongoDB</span>
-              <span>JWT Auth</span>
-              <span>Stripe API</span>
-              <span>Real-Time Tracking</span>
-            </div>
-            <div class="project-actions">
-              <a
-                href="https://plate2door-frontend.onrender.com"
-                target="_blank"
-                rel="noreferrer"
-                class="btn"
-                >Live Demo</a
-              >
-            </div>
-          </div>
-          <div class="project-visual">
-            <div class="project-mockup">
-              <div class="project-screen top-screen">
-                <span class="screen-title">User Experience</span>
-                <p>
-                  Browse food, manage cart, apply coupons, and track deliveries
-                  in real time with a responsive interface.
-                </p>
-              </div>
-              <div class="project-screen bottom-screen">
-                <span class="screen-title">Admin Flow</span>
-                <p>
-                  Manage food items, categories, orders, and users efficiently
-                  from a powerful dashboard.
-                </p>
+        <div class="title"><span>Selected Projects</span></div>
+        <p class="projects-intro">
+          A selection of full-stack products focused on useful workflows,
+          thoughtful interfaces, and reliable backend systems.
+        </p>
+        <div class="projects-list">
+          <article class="project-card project-card-featured glass-card">
+            <div class="project-card-content">
+              <div class="project-label">01 / Featured Project</div>
+              <h3 class="topic">Plate2Door</h3>
+              <p class="project-subtitle">Full-Stack Food Delivery Platform</p>
+              <p>
+                Plate2Door lets customers browse food, manage a cart, place
+                orders, and track deliveries. Its admin dashboard supports
+                food, category, user, and order management.
+              </p>
+              <h4 class="project-detail-heading">Highlights</h4>
+              <ul class="project-highlights">
+                <li>JWT authentication and end-to-end order management</li>
+                <li>Stripe payments with coupon and discount support</li>
+                <li>Admin tools for food items, categories, users, and orders</li>
+                <li>Cloudinary image management and responsive UI</li>
+              </ul>
+              <h4 class="project-detail-heading">Technology</h4>
+              <div class="project-tags" aria-label="Plate2Door technology stack">
+                <span>React.js</span><span>Node.js</span><span>Express.js</span>
+                <span>MongoDB</span><span>Mongoose</span><span>JWT</span>
+                <span>Stripe</span><span>Cloudinary</span><span>Nodemailer</span>
               </div>
             </div>
+            <div class="project-preview project-preview-featured">
+              <img
+                class="project-screenshot"
+                src="assets/images/projects/plate2door.png"
+                alt="Plate2Door food delivery platform application screenshot"
+                width="945"
+                height="819"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </article>
+
+          <div class="secondary-projects">
+            <article class="project-card project-card-secondary glass-card">
+              <div class="project-label">02 / Project</div>
+              <div class="project-preview project-preview-compact">
+                <img
+                  class="project-screenshot"
+                  src="assets/images/projects/stylette-salon.png"
+                  alt="Stylette Salon booking and management system application screenshot"
+                  width="1864"
+                  height="822"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3 class="topic">Stylette Salon</h3>
+              <p class="project-subtitle">Full-Stack Salon Booking &amp; Management System</p>
+              <p>
+                A customer-facing salon booking platform with a secure admin
+                dashboard for appointments and day-to-day operations.
+              </p>
+              <h4 class="project-detail-heading">Highlights</h4>
+              <ul class="project-highlights">
+                <li>Dynamic availability with configurable hours, breaks, and holidays</li>
+                <li>Atomic booking operations to prevent double-booking</li>
+                <li>Service management, Cloudinary gallery management, and review moderation</li>
+                <li>Admin analytics dashboard</li>
+              </ul>
+              <h4 class="project-detail-heading">Technology</h4>
+              <div class="project-tags" aria-label="Stylette Salon technology stack">
+                <span>React.js</span><span>Vite</span><span>Tailwind CSS</span>
+                <span>Node.js</span><span>Express.js</span><span>MongoDB</span>
+                <span>Mongoose</span><span>JWT</span><span>Cloudinary</span>
+                <span>GSAP</span><span>Framer Motion</span><span>Recharts</span>
+              </div>
+            </article>
+
+            <article class="project-card project-card-secondary glass-card">
+              <div class="project-label">03 / Project</div>
+              <div class="project-preview project-preview-compact">
+                <img
+                  class="project-screenshot"
+                  src="assets/images/projects/smart-campus.png"
+                  alt="Smart Campus Recruitment and Career Development System application screenshot"
+                  width="1530"
+                  height="829"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3 class="topic">Smart Campus Recruitment & Career Development System</h3>
+              <p class="project-subtitle">Recruitment &amp; Career Development System</p>
+              <p>
+                A centralized campus platform connecting students, recruiters,
+                placement officers, and Super Admins across recruitment and
+                career-readiness workflows.
+              </p>
+              <h4 class="project-detail-heading">Highlights</h4>
+              <ul class="project-highlights">
+                <li>Student, recruiter, Placement Officer, and Super Admin workflows</li>
+                <li>Institution management and placement-drive approvals</li>
+                <li>Eligibility-based applications and recruitment-stage tracking</li>
+                <li>Gemini resume analysis and personalized learning roadmaps</li>
+                <li>Resume management and offer lifecycle support</li>
+              </ul>
+              <h4 class="project-detail-heading">Technology</h4>
+              <div class="project-tags" aria-label="Smart Campus Recruitment and Career Development System technology stack">
+                <span>React.js</span><span>Vite</span><span>Node.js</span>
+                <span>Express.js</span><span>MongoDB</span><span>Mongoose</span>
+                <span>JWT</span><span>Google Gemini</span><span>Cloudinary</span>
+                <span>Nodemailer</span>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Services -->
     <section class="services reveal" id="services">
       <div class="content">
-        <div class="title"><span>My Services</span></div>
+        <h2 class="title"><span>My Services</span></h2>
         <div class="boxes">
           <div class="box glass-card">
             <div class="icon">
-              <i class="fas fa-code"></i>
+              <i class="fas fa-layer-group" aria-hidden="true"></i>
             </div>
-            <div class="topic">Full Stack Web Development</div>
+            <h3 class="topic">Full Stack Web Development</h3>
             <p>
-              I build responsive and dynamic web apps using MERN stack and
-              Java-based backend services. Clean code, performance, and
-              scalability are my priorities.
+              I build complete web applications using React, Node.js, Express,
+              and MongoDB, combining responsive interfaces with reliable
+              backend functionality.
             </p>
           </div>
 
           <div class="box glass-card">
             <div class="icon">
-              <i class="fab fa-react"></i>
+              <i class="fab fa-react" aria-hidden="true"></i>
             </div>
-            <div class="topic">Frontend Development</div>
+            <h3 class="topic">Frontend Development</h3>
             <p>
-              I create engaging user interfaces using React.js, JavaScript, and
-              modern CSS frameworks. Focused on accessibility and user
-              experience.
+              I create responsive and interactive user interfaces using React,
+              JavaScript, Tailwind CSS, and modern web technologies, focusing
+              on usability and user experience.
             </p>
           </div>
 
           <div class="box glass-card">
             <div class="icon">
-              <i class="fas fa-database"></i>
+              <i class="fas fa-server" aria-hidden="true"></i>
             </div>
-            <div class="topic">Backend &amp; APIs</div>
+            <h3 class="topic">Backend &amp; API Development</h3>
             <p>
-              Skilled in building RESTful APIs with Node.js, Express, and Java.
-              Also experienced in using MongoDB and SQL for robust data
-              management.
+              I develop RESTful APIs, authentication systems, database
+              integrations, and third-party service integrations using Node.js,
+              Express, MongoDB, and SQL.
             </p>
           </div>
 
           <div class="box glass-card">
             <div class="icon">
-              <i class="fas fa-cogs"></i>
+              <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
             </div>
-            <div class="topic">Python Scripting &amp; Automation</div>
+            <h3 class="topic">Deployment &amp; Integration</h3>
             <p>
-              I write Python scripts for automation, data processing, and
-              backend logic, boosting productivity and simplifying complex
-              tasks.
-            </p>
-          </div>
-
-          <div class="box glass-card">
-            <div class="icon">
-              <i class="fab fa-java"></i>
-            </div>
-            <div class="topic">Java Development</div>
-            <p>
-              Proficient in Core Java with hands-on experience in OOP, Exception
-              Handling, JDBC, and Networking. I build robust backend logic and
-              scalable applications using Java.
-            </p>
-          </div>
-
-          <div class="box glass-card">
-            <div class="icon">
-              <i class="fas fa-project-diagram"></i>
-            </div>
-            <div class="topic">Version Control (Git)</div>
-            <p>
-              I use Git and GitHub for team collaboration, version control, and
-              code reviews. Familiar with CI/CD practices and open-source
-              contributions.
+              I deploy web applications using platforms like Vercel and Render,
+              and integrate services such as Stripe, Cloudinary, and email APIs.
             </p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Contact -->
     <section class="contact reveal" id="contact">
       <div class="content">
-        <div class="title"><span>Contact Me</span></div>
+        <h2 class="title"><span>Contact Me</span></h2>
         <div class="contact-card glass-card">
           <div class="text">
-            <div class="topic">Have Any Project in Mind?</div>
+            <h3 class="topic">Let's Build Something Together</h3>
             <p>
-              I'm currently looking for internship opportunities, freelance
-              projects, or entry-level developer roles. If you have an idea,
-              project, or collaboration opportunity, feel free to reach out.
-              Let's build something amazing together!
+              Have an idea for a web application or looking for a developer to
+              bring your project to life? Let's connect and make it happen.
             </p>
             <div class="button">
-              <button
-                onclick="
-                  window.location.href = 'mailto:saraiyavraj02@gmail.com'
-                "
-              >
+              <button type="button" data-navigation-target="mailto:saraiyavraj02@gmail.com">
                 Let's Chat
               </button>
             </div>
@@ -443,6 +525,8 @@
         </div>
       </div>
     </section>
+
+    </main>
 
     <footer>
       <div class="text">
@@ -458,6 +542,8 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/script.js"></script>
   </body>
 </html>
